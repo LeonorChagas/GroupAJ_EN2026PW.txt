@@ -1,0 +1,121 @@
+---
+title: "GroupAJ_2ºapresentação"
+author: "Amélia Ferreira 63440, Leonor Chagas 63443, Mariana Domingos 63543"
+format: html
+editor: visual
+---
+
+## 
+
+```{r}
+library(readxl)
+dados<-read_xlsx("GroupAJ_EN2026PW.xlsx")
+dados
+```
+
+# 
+
+![](images/clipboard-221718356.png)
+
+![Disribuição da amostragem aleatória](images/WhatsApp%20Image%202026-11-13%20at%2010.54.06.jpeg){fig-align="center"}
+
+# Variável de resposta
+
+## Altura das plantas.
+
+**Número de amostras (n):**
+
+```{r}
+nrow(dados)
+```
+
+**Média, mediana e desvio padrão da altura das plantas:**
+
+```{r}
+round(mean(dados$altpla),2)
+round(median(dados$altpla),2)
+round(sd(dados$altpla),2)
+```
+
+**Mínimo, máximo e quartis da altura das plantas:**
+
+```{r}
+round(min(dados$altpla),2)
+round(max(dados$altpla),2)
+round(quantile(dados$altpla),2)
+```
+
+# Variáveis explicatórias
+
+**Média, mediana e desvio padrão da largura das fissuras:**
+
+```{r}
+round(mean(dados$largfi,na.rm=TRUE),2)
+round(median(dados$largfi,na.rm=TRUE),2)
+round(sd(dados$largfi,na.rm=TRUE),2)
+```
+
+**Mínimo, máximo e quartis da largura das fissuras:**
+
+```{r}
+round(min(dados$largfi),2)
+round(max(dados$largfi),2)
+round(quantile(dados$largfi),2)
+```
+
+**Tipo de superfície**
+
+```{r}
+superf_certo<-gsub("calcada","calçada",tolower(dados$superf))
+freq_sup<-table(superf_certo)
+freq_sup
+#frequência absoluta
+```
+
+```{r}
+round(prop.table(freq_sup)*100,2)
+#frequência relativa
+```
+
+**Tipo de zona**
+
+Zona protegida ou zona de passagem.
+
+```{r}
+freq_zona<-table(tolower(dados$zona))
+freq_zona
+
+prop.table(freq_zona)*100
+
+```
+
+**Género ou espécie da planta**
+
+```{r}
+freq_gensp<-table(dados$gensp)
+freq_gensp
+
+#ainda estamos a explorar esta informação
+
+```
+
+## Representação Gráfica
+
+```{r}
+hist(dados$altpla,main="Altura das plantas",xlab="Altura",ylab="Frequência",col="darkolivegreen3")
+```
+
+Dispersão da altura da planta em função da largura da fissura onde ocorre:
+
+```{r}
+plot(altpla~largfi, data=dados,main="Altura vs largura da fissura",xlab="largura da fissura",ylab="Altura",pch=19,col="firebrick")
+
+```
+
+Altura da planta em função da zona (protegida ou não) onde ocorre:
+
+```{r}
+zona_certa<-trimws(tolower(dados$zona))
+
+boxplot(dados$altpla~zona_certa,main="Altura tendo em conta a proteção",xlab="tipo de zona",ylab="Altura",col=c("lightcyan2","hotpink2"))
+```
